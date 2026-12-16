@@ -1,0 +1,10 @@
+{
+  "name": "Impulso — Acompañante de entrenamiento",
+  "short_name": "Impulso",
+  "description": "Rutinas guiadas, registros y reportes de progreso.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#172b26",
+  "icons": []
+}

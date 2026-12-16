@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172b26">
+  <meta name="description" content="Tu acompañante de entrenamiento: rutinas guiadas, registros y reportes de progreso.">
+  <title>Impulso — Tu acompañante de entrenamiento</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="Impulso inicio"><span class="brand-mark">I</span><span><b>IMPULSO</b><small>tu progreso, paso a paso</small></span></a>
+      <nav class="nav-list" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="inicio"><span>⌂</span> Inicio</button>
+        <button class="nav-item" data-view="rutinas"><span>▤</span> Mis rutinas</button>
+        <button class="nav-item" data-view="entrenamiento"><span>▶</span> Entrenamiento</button>
+        <button class="nav-item" data-view="historial"><span>◷</span> Historial</button>
+        <button class="nav-item" data-view="reportes"><span>⇧</span> Reportes para ChatGPT</button>
+        <button class="nav-item" data-view="progreso"><span>↗</span> Evolución corporal</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Tus datos se guardan en este dispositivo</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow" id="today-label">TU ESPACIO DE ENTRENAMIENTO</span><h1 id="page-title">Hola, vamos paso a paso.</h1></div><button class="avatar" title="Perfil">T</button></header>
+
+      <section class="view active" id="view-inicio">
+        <div class="hero-card">
+          <div class="hero-copy"><span class="pill light-pill">TU ACOMPAÑANTE DE ENTRENAMIENTO</span><h2>La constancia<br>se construye hoy.</h2><p>Tu entrenador planifica. Impulso te acompaña, registra cada sesión y prepara tus avances.</p><button class="btn btn-light" data-go="rutinas">Ver mis rutinas <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-symbol">↗</div><div class="hero-caption">UN DÍA<br>A LA VEZ</div></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">RESUMEN</span><h2>Tu actividad</h2></div><button class="text-button" data-go="historial">Ver historial →</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon">▣</span><span class="stat-label">Sesiones completadas</span><strong id="stat-sessions">0</strong><small>En total</small></article>
+          <article class="stat-card"><span class="stat-icon">♨</span><span class="stat-label">Racha actual</span><strong><span id="stat-streak">0</span> <em>días</em></strong><small>Tu constancia</small></article>
+          <article class="stat-card"><span class="stat-icon">◷</span><span class="stat-label">Tiempo entrenado</span><strong id="stat-minutes">0 <em>min</em></strong><small>Tiempo registrado</small></article>
+        </div>
+        <div class="home-grid">
+          <article class="panel next-panel"><div class="panel-head"><div><span class="eyebrow">SIGUIENTE PASO</span><h3>Tu programa</h3></div><span class="soft-tag" id="routine-count">0 rutinas</span></div><div id="home-routine" class="empty-state compact"><div class="empty-icon">＋</div><b>Aún no tienes una rutina</b><p>Importa el programa que preparaste con ChatGPT.</p><button class="btn btn-primary" data-go="rutinas">Importar rutina</button></div></article>
+          <article class="panel reminder-panel"><div class="panel-head"><div><span class="eyebrow">RECORDATORIOS</span><h3>Próxima revisión</h3></div><span class="reminder-icon">◷</span></div><div id="home-reminder" class="empty-state compact"><b>Sin recordatorios programados</b><p>Programa una fecha y hora para preparar tu próximo reporte.</p><button class="btn btn-outline" data-go="reportes">Programar reporte</button></div></article>
+        </div>
+        <div class="tip-strip"><span class="tip-mark">✳</span><p><b>Recuerda:</b> no necesitas hacerlo perfecto. Registra lo que hiciste; los datos reales ayudan a tu entrenador a tomar mejores decisiones.</p></div>
+      </section>
+
+      <section class="view" id="view-rutinas">
+        <div class="section-heading"><div><span class="eyebrow">TU PLAN DE ENTRENAMIENTO</span><h2>Mis rutinas</h2><p class="section-subtitle">Importa el programa de ChatGPT o crea uno desde cero.</p></div><button class="btn btn-primary" id="new-routine-btn">＋ Nueva rutina</button></div>
+        <div class="routine-layout"><div class="panel import-panel"><div class="panel-head"><div><span class="eyebrow">IMPORTACIÓN INTELIGENTE</span><h3>Importar desde ChatGPT</h3></div><span class="import-icon">✦</span></div><p class="muted">Pega aquí el programa completo. Puedes usar texto normal o el formato estructurado.</p><textarea id="routine-input" rows="11" placeholder="PROGRAMA: Recomposición corporal\nOBJETIVOS:\n- Desarrollar fuerza\nDURACIÓN: 12 semanas\nFRECUENCIA: 3 días por semana\n\nDÍA 1: Tren superior\nEJERCICIO: Flexiones\nSeries: 2\nRepeticiones: 8\nDescanso: 60 segundos"></textarea><div class="form-actions"><button class="btn btn-primary" id="parse-routine-btn">Procesar rutina</button><button class="btn btn-ghost" id="sample-routine-btn">Usar ejemplo</button></div><p class="helper-text" id="parse-message">Revisarás los datos antes de guardar la rutina.</p></div><div class="panel routine-list-panel"><div class="panel-head"><div><span class="eyebrow">BIBLIOTECA</span><h3>Programas guardados</h3></div><span class="soft-tag" id="routine-count-list">0</span></div><div id="routine-list" class="routine-list"><div class="empty-state"><div class="empty-icon">▤</div><b>Tu biblioteca está vacía</b><p>Cuando importes una rutina aparecerá aquí.</p></div></div></div></div>
+      </section>
+
+      <section class="view" id="view-entrenamiento">
+        <div class="section-heading"><div><span class="eyebrow">SESIÓN GUIADA</span><h2>Entrenamiento</h2><p class="section-subtitle">Selecciona una rutina y deja que te guiemos paso a paso.</p></div></div>
+        <div id="workout-setup" class="panel workout-setup"><div class="empty-icon">▶</div><h3>Prepara tu sesión</h3><p class="muted">Elige el día de entrenamiento que vas a realizar.</p><div class="setup-fields"><label>Programa<select id="workout-routine-select"><option value="">Selecciona una rutina</option></select></label><label>Día<select id="workout-day-select"><option value="">Selecciona un día</option></select></label></div><button class="btn btn-primary" id="start-workout-btn">Comenzar sesión →</button><p class="helper-text" id="workout-setup-message"></p></div>
+        <div id="workout-active" class="workout-active hidden"></div>
+      </section>
+
+      <section class="view" id="view-historial">
+        <div class="section-heading"><div><span class="eyebrow">TODO LO QUE HAS HECHO</span><h2>Historial</h2><p class="section-subtitle">Tus sesiones quedan guardadas para revisar tu evolución.</p></div><button class="btn btn-outline" id="export-all-btn">Exportar datos</button></div>
+        <div class="panel"><div class="panel-head"><h3>Sesiones registradas</h3><span class="soft-tag" id="history-count">0 sesiones</span></div><div id="history-list" class="history-list"><div class="empty-state"><div class="empty-icon">◷</div><b>Aún no hay sesiones</b><p>Cuando completes tu primer entrenamiento, aparecerá aquí.</p></div></div></div>
+      </section>
+
+      <section class="view" id="view-reportes">
+        <div class="section-heading"><div><span class="eyebrow">PUENTE CON TU ENTRENADOR</span><h2>Reportes para ChatGPT</h2><p class="section-subtitle">Programa recordatorios y comparte datos reales de tu entrenamiento.</p></div></div>
+        <div class="report-grid"><div class="panel schedule-panel"><div class="panel-head"><div><span class="eyebrow">COMO UNA ALARMA</span><h3>Programar recordatorio</h3></div><span class="reminder-icon">◷</span></div><form id="reminder-form" class="stack-form"><label>Nombre del recordatorio<input id="reminder-name" required value="Revisar mi progreso"></label><div class="two-fields"><label>Fecha de inicio<input id="reminder-date" type="date" required></label><label>Hora<input id="reminder-time" type="time" required value="19:00"></label></div><label>Repetir<select id="reminder-repeat"><option value="once">Una sola vez</option><option value="weekly">Todas las semanas</option><option value="biweekly">Cada dos semanas</option><option value="monthly">Todos los meses</option><option value="daily">Todos los días</option></select></label><div class="form-actions"><button class="btn btn-primary" type="submit">Guardar recordatorio</button></div><p class="helper-text" id="reminder-message">La aplicación comprobará los recordatorios cuando esté abierta.</p></form><div class="divider-line"></div><h4>Recordatorios programados</h4><div id="reminder-list" class="reminder-list"><p class="muted">Todavía no has programado recordatorios.</p></div></div>
+          <div class="panel report-export-panel"><div class="panel-head"><div><span class="eyebrow">INFORME DE AVANCE</span><h3>Preparar reporte</h3></div><span class="report-icon">⇧</span></div><p class="muted">Genera un resumen de tus sesiones para copiarlo o descargarlo y compartirlo en tu conversación con ChatGPT.</p><label>Período del reporte<select id="report-period"><option value="7">Últimos 7 días</option><option value="14">Últimos 14 días</option><option value="30" selected>Últimos 30 días</option><option value="all">Todo el historial</option></select></label><div class="report-preview" id="report-preview"><div class="preview-number" id="report-session-count">0</div><div><b>sesiones registradas</b><small>En el período seleccionado</small></div></div><button class="btn btn-primary full-width" id="generate-report-btn">Generar reporte para ChatGPT</button><div class="report-output hidden" id="report-output"><textarea id="report-text" rows="12" readonly></textarea><div class="form-actions"><button class="btn btn-outline" id="copy-report-btn">Copiar reporte</button><button class="btn btn-ghost" id="download-report-btn">Descargar .txt</button></div></div><div class="privacy-note">ⓘ El reporte solo incluye información de entrenamiento guardada en esta aplicación. No se envía automáticamente a ChatGPT.</div></div></div>
+      </section>
+
+      <section class="view" id="view-progreso">
+        <div class="section-heading"><div><span class="eyebrow">CAMBIOS A LO LARGO DEL TIEMPO</span><h2>Evolución corporal</h2><p class="section-subtitle">Registra medidas y fotografías para comparar tu progreso.</p></div></div>
+        <div class="progress-grid"><div class="panel"><div class="panel-head"><h3>Registrar medidas</h3></div><form id="measure-form" class="stack-form"><label>Fecha<input id="measure-date" type="date" required></label><div class="two-fields"><label>Peso (kg)<input id="measure-weight" type="number" min="0" step="0.1" placeholder="Ej. 70.5"></label><label>Cintura (cm)<input id="measure-waist" type="number" min="0" step="0.1" placeholder="Ej. 82"></label></div><div class="two-fields"><label>Pecho (cm)<input id="measure-chest" type="number" min="0" step="0.1" placeholder="Opcional"></label><label>Brazo (cm)<input id="measure-arm" type="number" min="0" step="0.1" placeholder="Opcional"></label></div><label>Notas<textarea id="measure-notes" rows="3" placeholder="Cómo te encuentras, cambios que notas..."></textarea></label><button class="btn btn-primary" type="submit">Guardar registro</button></form></div><div class="panel"><div class="panel-head"><h3>Fotografías de progreso</h3></div><p class="muted">Puedes guardar imágenes de referencia en este dispositivo. Elige fotos tomadas en condiciones similares para comparar mejor.</p><label class="upload-box"><span class="upload-symbol">＋</span><b>Añadir fotografías</b><small>Frontal, lateral o posterior</small><input type="file" id="progress-photos" accept="image/*" multiple></label><div id="photo-gallery" class="photo-gallery"></div><p class="privacy-note">Las fotografías y medidas se guardan localmente en este navegador. No se suben a un servidor.</p></div></div>
+        <div class="panel measure-history"><div class="panel-head"><h3>Registros corporales</h3></div><div id="measure-list" class="history-list"><p class="muted">Todavía no hay medidas registradas.</p></div></div>
+      </section>
+
+      <footer class="app-footer">IMPULSO <span>·</span> Tu progreso, paso a paso</footer>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
